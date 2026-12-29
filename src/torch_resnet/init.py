@@ -5,7 +5,7 @@ import torch
 from torch_resnet import preact_resnet, resnet
 
 
-def resnet_init(model: resnet.ResNet | preact_resnet.PreActResNet, zero_init_residual=False) -> None:
+def resnet_init(model: resnet.ResNet | preact_resnet.PreActResNet, *, zero_init_residual=False) -> None:
     """Initialize a resnet following the paper [1].
 
     (More Precisely: Delving deep into rectifiers: Surpassing human-level performance on ImageNet

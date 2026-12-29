@@ -223,7 +223,7 @@ class PreActResNet(nn.Module):
         self.avgpool = avg_2d.Avg2d()
         self.head: nn.Module = nn.Identity()
 
-        init.resnet_init(self, zero_init_residual)
+        init.resnet_init(self, zero_init_residual=zero_init_residual)
 
     def _make_layer(
         self,
@@ -381,7 +381,7 @@ class PreActResNet20(PreActResNet):
     Was designed for Cifar.
     """
 
-    def __init__(self, small_images=True, **kwargs):  # noqa: D417
+    def __init__(self, *, small_images=True, **kwargs):  # noqa: D417
         """Constructor.
 
         Args:
@@ -399,7 +399,7 @@ class PreActResNet32(PreActResNet):
     Was designed for Cifar.
     """
 
-    def __init__(self, small_images=True, **kwargs):  # noqa: D417
+    def __init__(self, *, small_images=True, **kwargs):  # noqa: D417
         """Constructor.
 
         Args:
@@ -417,7 +417,7 @@ class PreActResNet44(PreActResNet):
     Was designed for Cifar.
     """
 
-    def __init__(self, small_images=True, **kwargs):  # noqa: D417
+    def __init__(self, *, small_images=True, **kwargs):  # noqa: D417
         """Constructor.
 
         Args:
@@ -435,7 +435,7 @@ class PreActResNet56(PreActResNet):
     Was designed for Cifar.
     """
 
-    def __init__(self, small_images=True, **kwargs):  # noqa: D417
+    def __init__(self, *, small_images=True, **kwargs):  # noqa: D417
         """Constructor.
 
         Args:
@@ -453,7 +453,7 @@ class PreActResNet110(PreActResNet):
     Was designed for Cifar.
     """
 
-    def __init__(self, small_images=True, **kwargs):  # noqa: D417
+    def __init__(self, *, small_images=True, **kwargs):  # noqa: D417
         """Constructor.
 
         Args:
@@ -471,7 +471,7 @@ class PreActResNet164(PreActResNet):
     Was designed for Cifar.
     """
 
-    def __init__(self, small_images=True, **kwargs):  # noqa: D417
+    def __init__(self, *, small_images=True, **kwargs):  # noqa: D417
         """Constructor.
 
         Args:
@@ -493,7 +493,7 @@ class PreActResNet1001(PreActResNet):
     Was designed for Cifar.
     """
 
-    def __init__(self, small_images=True, **kwargs):  # noqa: D417
+    def __init__(self, *, small_images=True, **kwargs):  # noqa: D417
         """Constructor.
 
         Args:
@@ -515,7 +515,7 @@ class PreActResNet1202(PreActResNet):
     Was designed for Cifar. Performs poorly according to [1].
     """
 
-    def __init__(self, small_images=True, **kwargs):  # noqa: D417
+    def __init__(self, *, small_images=True, **kwargs):  # noqa: D417
         """Constructor.
 
         Args:
@@ -540,7 +540,7 @@ class PreActWideResNet16(PreActResNet):
     The shortcut layers (2 for these models) are added to the count. (They assume ProjectionShortcut)
     """
 
-    def __init__(self, drop_rate=0.3, small_images=True, **kwargs):  # noqa: D417
+    def __init__(self, *, drop_rate=0.3, small_images=True, **kwargs):  # noqa: D417
         """Constructor.
 
         Args:
@@ -565,7 +565,7 @@ class PreActWideResNet28(PreActResNet):
     The shortcut layers (2 for these models) are added to the count. (They assume ProjectionShortcut)
     """
 
-    def __init__(self, drop_rate=0.3, small_images=True, **kwargs):  # noqa: D417
+    def __init__(self, *, drop_rate=0.3, small_images=True, **kwargs):  # noqa: D417
         """Constructor.
 
         Args:
@@ -590,7 +590,7 @@ class PreActWideResNet40(PreActResNet):
     The shortcut layers (2 for these models) are added to the count. (They assume ProjectionShortcut)
     """
 
-    def __init__(self, drop_rate=0.3, small_images=True, **kwargs):  # noqa: D417
+    def __init__(self, *, drop_rate=0.3, small_images=True, **kwargs):  # noqa: D417
         """Constructor.
 
         Args:

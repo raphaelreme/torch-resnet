@@ -103,7 +103,7 @@ def build_wide_resnet_scheduler(optimizer: torch.optim.Optimizer) -> torch.optim
     return torch.optim.lr_scheduler.LambdaLR(optimizer, _lambda)
 
 
-def main(  # noqa: PLR0913
+def main(  # noqa: PLR0913, PLR0917
     model_name: str,
     shortcut_name: str,
     dataset: str,
@@ -202,7 +202,7 @@ def main(  # noqa: PLR0913
     metrics_handler = metric.MetricsHandler(
         [
             metric.Accuracy(),
-            metric.PytorchMetric(criterion, "Loss", False, True),  # Add val loss
+            metric.PytorchMetric(criterion, "Loss", train=False, evaluate=True),  # Add val loss
         ]
     )
 
@@ -212,9 +212,9 @@ def main(  # noqa: PLR0913
     trainer = PytorchTrainer(
         model,
         optimizer,
-        scheduler,
-        metrics_handler,
-        device,
+        scheduler=scheduler,
+        metrics_handler=metrics_handler,
+        device=device,
         output_dir=f"experiments/{dataset}/{model_name}-{shortcut_name}/{seed}",
         save_mode="small",
         use_amp=use_amp,

@@ -80,7 +80,6 @@ lint.ignore = [
     "D100",  # Module docstring
     "D107",  # __init__ docstring
     "EM", "TRY003",  # Let's rely on standard exceptions
-    "FBT",  # Ignore boolean trap
     "FIX", "TD",  # Ignore TODO, FIXME, XXX
     "CPY001",  # Copyright
 ]
@@ -105,7 +104,7 @@ lint.pylint.max-args = 8
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*.py" = ["INP001", "D103", "S101", "ANN201", "SLF001", "T201", "ARG001"]
-"example/*.py" = ["INP001", "D103", "S101", "ANN201", "SLF001", "T201", "NPY002", "ERA001"]
+"example/*.py" = ["INP001", "D103", "S101", "ANN201", "SLF001", "T201", "NPY002", "ERA001", "FBT"]
 
 
 [tool.mypy]
