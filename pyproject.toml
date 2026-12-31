@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "torch-resnet"
-version = "0.0.4"
+version = "0.1.0"
 description = "ResNet (PreAct / Wide) implementations with PyTorch"
 readme = "README.md"
 authors = [
