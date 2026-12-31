@@ -31,7 +31,7 @@ class IdentityShortcut(nn.Module):
         self.stride = stride
         self.requires_activation = False
 
-        if self.out_planes >= self.in_planes:
+        if self.out_planes < self.in_planes:
             raise ValueError("Identity shortcut does not handle features reduction")
 
     @override
